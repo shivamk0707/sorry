@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm So Sorry Cutie 🥺💖</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    background: linear-gradient(135deg, #ffe6f0 0%, #ffb3d9 50%, #ff80bf 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 15px;
+  }
+  .floating-hearts {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .heart-bg {
+    position: absolute;
+    bottom: -30px;
+    font-size: 22px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.6;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(0.8); opacity: 0.7; }
+    100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 26px;
+    padding: 28px 22px;
+    max-width: 390px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(214, 51, 108, 0.25);
+    border: 3px solid #fff;
+    position: relative;
+    z-index: 2;
+    animation: popIn 0.5s ease;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .hidden { display: none !important; }
+  .cute-emoji {
+    font-size: 64px;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: bounce 1.5s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  h1 {
+    color: #d6336c;
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  p {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .btn {
+    background: linear-gradient(45deg, #ff4d88, #d6336c);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(214, 51, 108, 0.35);
+    transition: transform 0.2s;
+    margin: 5px;
+  }
+  .btn:active { transform: scale(0.94); }
+  .btn-no {
+    background: #adb5bd;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    position: relative;
+  }
+  /* Envelope */
+  .envelope {
+    width: 180px;
+    height: 115px;
+    background: #ff758f;
+    margin: 15px auto 20px;
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(255, 77, 136, 0.3);
+    transition: transform 0.3s;
+  }
+  .envelope:hover { transform: scale(1.05); }
+  .envelope::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    border-left: 90px solid transparent;
+    border-right: 90px solid transparent;
+    border-top: 62px solid #ff4d88;
+    border-radius: 12px 12px 0 0;
+  }
+  .seal {
+    background: #fff;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    z-index: 2;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  }
+  .letter-box {
+    background: #fff0f6;
+    border: 2px dashed #ff85a1;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: left;
+    margin-bottom: 18px;
+    font-size: 14.5px;
+    color: #444;
+    line-height: 1.6;
+  }
+  /* Coupons */
+  .coupon-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  .coupon {
+    background: linear-gradient(90deg, #fff0f6, #ffe3ec);
+    border: 2px solid #ff85a1;
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    color: #a61e4d;
+    font-size: 14px;
+  }
+  .claim-btn {
+    background: #d6336c;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .claim-btn.claimed {
+    background: #2b8a3e;
+  }
+  .photo-frame {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ff4d88;
+    margin: 0 auto 12px;
+    box-shadow: 0 5px 15px rgba(214, 51, 108, 0.3);
+  }
+  .music-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    background: #fff;
+    border: 2px solid #ff4d88;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" onclick="toggleMusic()" title="Play/Pause Music">🎵</button>
+
+<div class="floating-hearts" id="heartsContainer"></div>
+
+<!-- SCREEN 1: CUTE APOLOGY INTRO -->
+<div class="card" id="screen1">
+  <div class="cute-emoji">🥺👉👈</div>
+  <h1>Ek Chhota Sa Secret Message...</h1>
+  <p>Mujhe pata hai tum mujhse bahut gussa ho... Please ek baar yeh chhota sa card khol kar dekh lo! 💔✨</p>
+  <button class="btn" onclick="startCard()">Open My Heart 💌</button>
+</div>
+
+<!-- SCREEN 2: SEALED SORRY ENVELOPE -->
+<div class="card hidden" id="screen2">
+  <div class="cute-emoji">🧸💐</div>
+  <h1>For My Favorite Person</h1>
+  <p>Is lifaafe mein mere dil ki asli baat likhi hai... Tap karke kholo! 👇</p>
+  <div class="envelope" onclick="openEnvelope()">
+    <div class="seal">❤️</div>
+  </div>
+</div>
+
+<!-- SCREEN 3: HEARTFELT SORRY LETTER -->
+<div class="card hidden" id="screen3">
+  <img src="demo.jpg" alt="Cute Photo" class="photo-frame" onerror="this.style.display='none'">
+  <h1>I'm Really Sorry! 😭💖</h1>
+  <div class="letter-box">
+    <b>Dear Cutie,</b><br><br>
+    Meri galti thi, aur mujhe is baat ka bahut afsos hai. Tumhari narazgi mujhse bilkul bardasht nahi hoti kyunki tum meri zindagi ke sabse special insaan ho. 🥺<br><br>
+    Please apna gussa thook do aur ek pyari si smile de do! ✨
+  </div>
+  <button class="btn" onclick="nextScreen('screen3', 'screen4')">Aage Dekho 👉</button>
+</div>
+
+<!-- SCREEN 4: VIRAL RUNAWAY "NO" BUTTON GAME -->
+<div class="card hidden" id="screen4" style="min-height: 340px;">
+  <div class="cute-emoji" id="pleadEmoji">🥹🙏</div>
+  <h1 id="pleadTitle">Kya Tumne Mujhe Maaf Kiya?</h1>
+  <p id="pleadText">Sach-sach batana... Ab gussa khatam na? 💖</p>
+  <div style="margin-top: 25px; position: relative; height: 110px;">
+    <button class="btn" id="yesBtn" onclick="forgiven()" style="font-size: 18px; padding: 14px 30px;">Haan, Maaf Kiya! ❤️</button>
+    <button class="btn btn-no" id="noBtn" onmouseover="moveNoBtn()" onclick="moveNoBtn()">Nahi! 😤</button>
+  </div>
+</div>
+
+<!-- SCREEN 5: SORRY TREAT VOUCHERS -->
+<div class="card hidden" id="screen5">
+  <div class="cute-emoji">🥳🎉</div>
+  <h1>Yayyy! Thank You So Much! 💖</h1>
+  <p>Maaf karne ke badle mein yeh <b>3 Special Sorry Treats</b> tumhare liye! Screenshot le kar bhej do: 👇</p>
+  <div class="coupon-grid">
+    <div class="coupon">
+      <span>🍫 Dairy Milk Silk Treat</span>
+      <button class="claim-btn" onclick="claimCoupon(this)">Claim</button>
+    </div>
+    <div class="coupon">
+      <span>🍕 Pizza / Momos Party</span>
+      <button class="claim-btn" onclick="claimCoupon(this)">Claim</button>
+    </div>
+    <div class="coupon">
+      <span>🦸‍♂️ 1 Full Day No-Nakhra Pass</span>
+      <button class="claim-btn" onclick="claimCoupon(this)">Claim</button>
+    </div>
+  </div>
+  <p style="font-size: 13px; color: #d6336c; font-weight: bold; margin-bottom: 0;">Forever Yours ✨</p>
+</div>
+
+<script>
+  const heartsContainer = document.getElementById('heartsContainer');
+  const emojis = ['❤️', '💖', '🥺', '✨', '🌸', '🧸'];
+  for (let i = 0; i < 18; i++) {
+    let span = document.createElement('span');
+    span.className = 'heart-bg';
+    span.innerText = emojis[i % emojis.length];
+    span.style.left = Math.random() * 100 + 'vw';
+    span.style.animationDuration = (4 + Math.random() * 4) + 's';
+    span.style.animationDelay = Math.random() * 5 + 's';
+    heartsContainer.appendChild(span);
+  }
+
+  let musicPlaying = false;
+  function startCard() {
+    let audio = document.getElementById('bgMusic');
+    audio.play().then(() => { musicPlaying = true; }).catch(() => {});
+    nextScreen('screen1', 'screen2');
+  }
+
+  function toggleMusic() {
+    let audio = document.getElementById('bgMusic');
+    if (audio.paused) {
+      audio.play();
+    } else {
+      audio.pause();
+    }
+  }
+
+  function nextScreen(hideId, showId) {
+    document.getElementById(hideId).classList.add('hidden');
+    document.getElementById(showId).classList.remove('hidden');
+  }
+
+  function openEnvelope() {
+    nextScreen('screen2', 'screen3');
+  }
+
+  let noCount = 0;
+  const pleadMessages = [
+    { emoji: "😭💔", title: "Are Aisa Mat Karo!", text: "Ek baar phir se soch lo please... 🥺" },
+    { emoji: "🥺🍫", title: "Chocolate Bhi Dunga!", text: "Ab toh maan jao na mere pyare dost! 🙏" },
+    { emoji: "😿🌹", title: "Kaan Pakad Kar Sorry!", text: "Dekho 'Nahi' wala button bhi bhaag raha hai! 😂" },
+    { emoji: "🥰✨", title: "Ab To Maaf Karna Hi Padega!", text: "Sirf 'Haan' wala button hi bacha hai! ❤️" }
+  ];
+
+  function moveNoBtn() {
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const x = (Math.random() - 0.5) * 200;
+    const y = (Math.random() - 0.5) * 90;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+    let scale = 1 + (noCount + 1) * 0.12;
+    if (scale > 1.55) scale = 1.55;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    let msg = pleadMessages[noCount % pleadMessages.length];
+    document.getElementById('pleadEmoji').innerText = msg.emoji;
+    document.getElementById('pleadTitle').innerText = msg.title;
+    document.getElementById('pleadText').innerText = msg.text;
+    noCount++;
+  }
+
+  function forgiven() {
+    nextScreen('screen4', 'screen5');
+  }
+
+  function claimCoupon(btn) {
+    btn.innerText = "Claimed! ✅";
+    btn.classList.add('claimed');
+  }
+</script>
+</body>
+</html>
